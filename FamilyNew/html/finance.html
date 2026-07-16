@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FamilyHub - ניהול כספים ותקציב</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="background-logo-watermark"></div>
+
+    <header class="main-header">
+        <div class="container header-container">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 100 100" width="45" height="45">
+                        <path d="M50,15 L10,50 L20,50 L20,85 L80,85 L80,50 L90,50 Z" fill="#008B95" />
+                        <rect x="42" y="60" width="16" height="25" fill="#F45B69" rx="2" />
+                        <circle cx="50" cy="38" r="7" fill="#F3BD7A" />
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1>FamilyHub</h1>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="home.html">עמוד הבית</a></li>
+                    <li><a href="calendar.html">לוח שנה</a></li>
+                    <li><a href="shares.html">שיתופים</a></li>
+                    <li><a href="finance.html" class="active">ניהול כספים</a></li>
+                    <li><a href="../index.html" class="logout-link">יציאה</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <h2 class="section-title" style="text-align: center; margin-bottom: 30px;">ניהול כספים ותקציב</h2>
+
+        <div style="display: flex; gap: 20px; justify-content: space-between; margin-bottom: 35px; flex-wrap: wrap;">
+            <div class="dashboard-card border-primary"
+                style="flex: 1; text-align: center; min-width: 220px; margin: 0; padding: 20px;">
+                <h3 style="font-size: 16px; color: #666; margin-bottom: 10px;">סה"כ הכנסות</h3>
+                <p id="totalIncomes" style="color: #008B95; font-size: 28px; font-weight: bold; margin: 0;">₪0</p>
+            </div>
+            <div class="dashboard-card border-secondary"
+                style="flex: 1; text-align: center; min-width: 220px; margin: 0; padding: 20px;">
+                <h3 style="font-size: 16px; color: #666; margin-bottom: 10px;">סה"כ הוצאות החודש</h3>
+                <p id="totalExpenses" style="color: #F45B69; font-size: 28px; font-weight: bold; margin: 0;">₪0</p>
+            </div>
+            <div class="dashboard-card"
+                style="flex: 1; text-align: center; min-width: 220px; margin: 0; padding: 20px; border-top: 4px solid #F3BD7A;">
+                <h3 style="font-size: 16px; color: #666; margin-bottom: 10px;">יתרה בקופה</h3>
+                <p id="totalBalance"
+                    style="color: #008B95; font-size: 28px; font-weight: bold; margin: 0; direction: ltr;">₪0</p>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 25px; margin-bottom: 35px; flex-wrap: wrap; align-items: flex-start;">
+
+            <div class="dashboard-card border-primary"
+                style="flex: 65; min-width: 500px; margin: 0; padding: 25px; box-sizing: border-box;">
+                <h3
+                    style="font-size: 18px; color: #333; margin-bottom: 15px; display: flex; align-items: center; gap: 8px;">
+                     מעקב פעולות אחרונות</h3>
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse; text-align: right; table-layout: fixed;">
+                        <thead>
+                            <tr style="background-color: #008B95; color: white;">
+                                <th style="padding: 14px 16px; font-weight: 600; width: 12%; border-radius: 0 8px 0 0;">
+                                    תאריך</th>
+                                <th style="padding: 14px 16px; font-weight: 600; width: 15%;">משתמש</th>
+                                <th style="padding: 14px 16px; font-weight: 600; width: 36%;">תיאור</th>
+                                <th style="padding: 14px 16px; font-weight: 600; width: 10%;">סוג</th>
+                                <th style="padding: 14px 16px; font-weight: 600; width: 11%; border-radius: 8px 0 0 0;">
+                                    סכום</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="dashboard-card border-secondary"
+                style="flex: 35; min-width: 300px; margin: 0; padding: 25px; box-sizing: border-box;">
+                <h3 style="font-size: 18px; color: #333; margin-bottom: 15px;">📊 גרף תקציב מול ביצוע</h3>
+                <div style="position: relative; height: 320px; width: 100%;">
+                    <canvas id="myBudgetChart"></canvas>
+                </div>
+            </div>
+
+        </div>
+
+        <div style="text-align: center; margin-bottom: 40px;">
+            <button id="openModalBtn"
+                style="background-color: #008B95; color: white; border: none; padding: 14px 35px; font-size: 16px; font-weight: bold; border-radius: 25px; cursor: pointer; box-shadow: 0 4px 10px rgba(0, 139, 149, 0.25); transition: all 0.2s;">
+                ➕ הוסף פעולה חדשה
+            </button>
+        </div>
+
+    </main>
+
+    <div id="modalOverlay"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255, 255, 255, 0.75); z-index: 9999; align-items: center; justify-content: center;">
+        <div
+            style="background: white; width: 90%; max-width: 450px; margin: 15vh auto; padding: 30px; border-radius: 12px; box-shadow: 0 15px 35px rgba(0,0,0,0.2); position: relative; font-family: inherit; direction: rtl; text-align: right;">
+
+            <button id="closeModalBtn"
+                style="position: absolute; top: 22px; left: 22px; right: auto; background: none; border: none; font-size: 24px; cursor: pointer; color: #999; line-height: 1;">&times;</button>
+
+            <h3 style="margin: 0 0 25px 0; color: #008B95; font-size: 22px; font-weight: bold; text-align: right;">הוספת
+                פעולה חדשה</h3>
+
+            <form id="addActionForm">
+                <div style="margin-bottom: 20px;">
+                    <label
+                        style="display: block; margin-bottom: 8px; font-weight: bold; color: #333; font-size: 15px; text-align: right;">סוג
+                        הפעולה</label>
+                    <select name="actionType"
+                        style="width: 100%; padding: 12px; border: 1px solid #DCE4EC; border-radius: 8px; background-color: #fff; font-size: 14px; color: #333; outline: none; direction: rtl; text-align: right;"
+                        required>
+                        <option value="" disabled selected>בחר סוג פעולה</option>
+                        <option value="expense">הוצאה</option>
+                        <option value="income">הכנסה</option>
+                    </select>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label
+                        style="display: block; margin-bottom: 8px; font-weight: bold; color: #333; font-size: 15px; text-align: right;">תיאור
+                        הפעולה</label>
+                    <input type="text" name="actionDesc" placeholder="לדוגמה: קניית מצרכים"
+                        style="width: 100%; padding: 12px; border: 1px solid #DCE4EC; border-radius: 8px; font-size: 14px; box-sizing: border-box; outline: none; direction: rtl; text-align: right;"
+                        required>
+                </div>
+
+                <div style="margin-bottom: 28px;">
+                    <label
+                        style="display: block; margin-bottom: 8px; font-weight: bold; color: #333; font-size: 15px; text-align: right;">סכום
+                        (₪)</label>
+                    <input type="number" name="actionAmount" min="0" step="any" placeholder="0.00"
+                        style="width: 100%; padding: 12px; border: 1px solid #DCE4EC; border-radius: 8px; font-size: 14px; box-sizing: border-box; outline: none; direction: rtl; text-align: right;"
+                        required>
+                </div>
+
+                <div style="display: flex; gap: 12px; justify-content: flex-end;">
+                    <button type="button" id="cancelModalBtn"
+                        style="background: #EAEAEA; color: #333; border: none; padding: 10px 24px; border-radius: 6px; cursor: pointer; font-weight: 500; font-size: 14px;"
+                        onclick="document.getElementById('modalOverlay').style.display='none'">ביטול</button>
+                    <button type="submit"
+                        style="background: #008B95; color: white; border: none; padding: 10px 24px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px;">שמור
+                        פעולה</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="container footer-container">
+            <p>© 2026 FamilyHub — כל הזכויות שמורות.</p>
+        </div>
+    </footer>
+
+    <script>
+        let budgetChart;
+        document.addEventListener('DOMContentLoaded', () => {
+            const ctx = document.getElementById('myBudgetChart').getContext('2d');
+            budgetChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['החודש הנוכחי'],
+                    datasets: [
+                        {
+                            label: 'תקציב / הכנסות',
+                            data: [0],
+                            backgroundColor: 'rgba(0, 139, 149, 0.7)',
+                            borderColor: 'rgba(0, 139, 149, 1)',
+                            borderWidth: 1,
+                            barThickness: 25
+                        },
+                        {
+                            label: 'בפועל / הוצאות',
+                            data: [0],
+                            backgroundColor: 'rgba(244, 91, 105, 0.7)',
+                            borderColor: 'rgba(244, 91, 105, 1)',
+                            borderWidth: 1,
+                            barThickness: 25
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { family: 'inherit' } } }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: '#f0f0f0' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        });
+    </script>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/finance.js"></script>
+</body>
+
+</html>

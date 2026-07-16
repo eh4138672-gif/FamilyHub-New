@@ -1,0 +1,370 @@
+/* אתחול והגדרות בסיס */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --primary-color: #008B95;    /* טורקיז עמוק */
+    --secondary-color: #F45B69;  /* קורל / ורוד רך */
+    --accent-color: #F3BD7A;     /* תפוז-זהב מעודן */
+    --bg-color: #FFF8F0;         /* שמנת בהירה מאוד */
+    --text-dark: #2F3E46;
+    --white: #FFFFFF;
+    --gray-light: #F8F9FA;
+    --border-color: #E9ECEF;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    line-height: 1.6;
+    position: relative;
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-content {
+    flex: 1;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.small-container {
+    max-width: 480px;
+}
+
+/* לוגו מים קבוע ובהיר ברקע האתר - הלוגו הרשמי של FamilyHub */
+.background-logo-watermark {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 75vw;
+    height: 75vw;
+    max-width: 500px;
+    max-height: 500px;
+    /* תיקון הנתיב: יציאה מתיקיית css אל התיקייה הראשית */
+    background-image: url('../images/logo2.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    /* שקיפות עדינה מאוד של 3% כדי שייראה כמו סימן מים מקצועי */
+    opacity: 0.09;
+    z-index: -1;
+    pointer-events: none;
+}
+/* עיצוב הלוגו הקטן במקרא במקום הלב/הנקודה */
+.logo-sample-dot {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    background-image: url('../logo2.png'); /* נתיב אל תמונת הלוגו */
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    vertical-align: middle;
+    margin-left: 8px;
+}
+
+/* סגנון חלופי לאירועים מסוג שני - למשל עם רקע עדין מאחורי הלוגו הקטן */
+.logo-sample-dot.alt-style {
+    background-color: rgba(244, 91, 105, 0.15);
+    border-radius: 4px;
+    padding: 2px;
+}
+/* סרגל ניווט עליון */
+.main-header {
+    background-color: var(--white);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-text h1 {
+    font-size: 22px;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.main-nav ul {
+    display: flex;
+    list-style: none;
+    gap: 10px;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 14px;
+    padding: 8px 14px;
+    border-radius: 20px;
+    transition: all 0.2s;
+}
+
+.main-nav a:hover, .main-nav a.active {
+    background-color: rgba(0, 139, 149, 0.08);
+    color: var(--primary-color);
+}
+
+.main-nav a.logout-link {
+    color: var(--secondary-color);
+}
+.main-nav a.logout-link:hover {
+    background-color: rgba(244, 91, 105, 0.08);
+}
+
+/* תוכן ועמודים */
+.main-content {
+    padding: 40px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 24px;
+    color: var(--primary-color);
+    margin-bottom: 30px;
+}
+
+/* כפתורים וטפסים */
+.btn {
+    display: inline-block;
+    padding: 11px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-primary { background-color: var(--primary-color); color: var(--white); }
+.btn-block { display: block; width: 100%; }
+
+.form-card {
+    background-color: var(--white);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+    border-top: 4px solid var(--primary-color);
+}
+
+/* שכבת הרקע המבהירה והחוסמת */
+.modal-overlay {
+    display: none; /* מוסתר כברירת מחדל */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.85); /* רקע לבן חצי שקוף שמבהיר את כל הדף */
+    z-index: 9999; /* ערך גבוה כדי שיהיה מעל התפריט והתוכן */
+}
+
+/* תיבת הטופס הצפה במרכז */
+.modal-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* מרכוס מדויק במסך */
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15); /* צל עמוק להפרדה מהרקע */
+    width: 90%;
+    max-width: 400px;
+    direction: rtl;
+    border: 1px solid #e0e0e0;
+}
+
+.modal-box h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* עיצוב שדות הטופס */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+/* כפתורי הפעולה במודאל */
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-submit {
+    flex: 2;
+    background-color: #008B95; /* תואם לצבע הלוגו שלכם */
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.btn-cancel {
+    flex: 1;
+    background-color: #f4f4f4;
+    color: #333;
+    border: 1px solid #ccc;
+    padding: 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.badge-update {
+    background-color: #6c757d;
+}
+
+.btn-submit:hover { background-color: #00767f; }
+.btn-cancel:hover { background-color: #e5e5e5; }
+
+.form-header { text-align: center; margin-bottom: 20px; }
+.form-header h2 { color: var(--primary-color); margin-bottom: 5px;}
+.logo-icon-big { margin-bottom: 10px; }
+
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+.form-group input, .form-group select {
+    width: 100%; padding: 10px; border: 1px solid #DDE2E5; border-radius: 5px; background-color: var(--gray-light); outline: none;
+}
+.form-group input:focus { border-color: var(--primary-color); background-color: var(--white); }
+
+/* דף הבית */
+.home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+.dashboard-card { background-color: var(--white); padding: 20px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.01); }
+.border-primary { border-right: 5px solid var(--primary-color); }
+.border-secondary { border-right: 5px solid var(--secondary-color); }
+.dashboard-card h3 { font-size: 16px; margin-bottom: 15px; }
+
+.event-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.event-item { display: flex; align-items: center; gap: 12px; padding-bottom: 10px; border-bottom: 1px dashed var(--border-color); }
+.event-badge { background-color: var(--secondary-color); color: var(--white); padding: 3px 8px; font-size: 11px; font-weight: 700; border-radius: 3px; }
+.event-date { background-color: var(--gray-light); color: var(--primary-color); padding: 3px 8px; font-size: 11px; font-weight: 700; border-radius: 3px; border: 1px solid rgba(0,139,149,0.15); }
+.event-details h4 { font-size: 14px; }
+.event-details p { font-size: 12px; color: #666; }
+
+.updates-container { display: flex; flex-direction: column; gap: 10px; }
+.update-box { background-color: var(--gray-light); padding: 10px; border-radius: 5px; border: 1px solid var(--border-color); font-size: 13px; }
+.update-tag { display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 2px; margin-bottom: 4px; }
+.tag-share { background-color: #E2F0D9; color: #385723; }
+.tag-finance { background-color: #FFF2CC; color: #7F6000; }
+
+/* לוח שנה */
+.calendar-wrapper { background-color: var(--white); padding: 20px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.02); max-width: 750px; margin: 0 auto; }
+.calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+.btn-arrow { background: none; border: 1px solid var(--border-color); width: 30px; height: 30px; border-radius: 50%; cursor: pointer; color: var(--primary-color); }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
+.cal-day { background-color: var(--gray-light); padding: 10px 2px; font-size: 13px; font-weight: 600; border-radius: 4px; min-height: 60px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; }
+.header-day { background-color: var(--primary-color); color: var(--white); min-height: auto; padding: 6px 0; }
+.cal-day.empty { background: transparent; }
+.today-cell { border: 2px solid var(--secondary-color); }
+.day-event { background-color: var(--primary-color); color: var(--white); font-size: 9px; padding: 1px 3px; border-radius: 2px; width: 90%; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+.day-event.alt { background-color: var(--secondary-color); }
+
+/* שיתופים */
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.share-card { background-color: var(--white); border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.02); overflow: hidden; border: 1px solid var(--border-color); }
+.share-type { padding: 6px 12px; font-size: 11px; font-weight: 700; color: var(--white); }
+.badge-recipe { background-color: #008B95; }
+.badge-gallery { background-color: #F45B69; }
+.share-body { padding: 15px; }
+.share-body h4 { margin-bottom: 6px; }
+.share-body p { font-size: 13px; color: #666; margin-bottom: 10px; }
+.share-author { font-size: 11px; color: #999; display: block; border-top: 1px solid var(--border-color); padding-top: 6px; }
+
+/* פורום */
+.forum-wrapper { background-color: var(--white); border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.01); overflow: hidden; }
+.forum-row-item { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; border-bottom: 1px solid var(--border-color); }
+.forum-info h4 { color: var(--primary-color); font-size: 15px; }
+.forum-info p { font-size: 12px; color: #666; }
+.forum-meta { display: flex; flex-direction: column; font-size: 11px; color: #999; text-align: left; }
+
+/* כספים */
+.finance-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 25px; }
+.fin-box { background-color: var(--white); padding: 15px; border-radius: 6px; text-align: center; box-shadow: 0 4px 8px rgba(0,0,0,0.01); }
+.fin-box span { display: block; font-size: 12px; color: #666; }
+.fin-box strong { font-size: 20px; }
+.fin-box.income strong { color: #2E7D32; }
+.fin-box.expense strong { color: #C62828; }
+.fin-box.balance strong { color: var(--primary-color); }
+
+.finance-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 25px; }
+.finance-table { width: 100%; border-collapse: collapse; background-color: var(--white); border-radius: 6px; overflow: hidden; }
+.finance-table th, .finance-table td { padding: 10px 12px; text-align: right; font-size: 13px; border-bottom: 1px solid var(--border-color); }
+.finance-table th { background-color: var(--primary-color); color: var(--white); }
+.txt-income { color: #2E7D32; font-weight: 600; }
+.txt-expense { color: #C62828; font-weight: 600; }
+
+.finance-chart-card { background-color: var(--white); padding: 15px; border-radius: 6px; }
+.chart-container { display: flex; justify-content: space-around; align-items: flex-end; height: 130px; border-bottom: 2px solid var(--text-dark); padding-bottom: 5px; }
+.chart-bar-group { display: flex; gap: 4px; align-items: flex-end; height: 100%; position: relative; width: 45px; }
+.bar { width: 18px; border-radius: 2px 2px 0 0; }
+.bar-budget { background-color: #BCDCCF; }
+.bar-actual { background-color: var(--secondary-color); }
+.bar-label { position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); font-size: 10px; color: #666; }
+.chart-legend { display: flex; justify-content: center; gap: 10px; font-size: 11px; margin-top: 25px; }
+.legend-item { display: flex; align-items: center; gap: 4px; }
+.legend-color { width: 10px; height: 10px; border-radius: 2px; }
+.legend-color.budget { background-color: #BCDCCF; }
+.legend-color.actual { background-color: var(--secondary-color); }
+
+/* פוטר */
+.main-footer { background-color: var(--primary-color); color: var(--white); padding: 15px 0; font-size: 12px; margin-top: 40px; }
+.footer-container { display: flex; justify-content: space-between; align-items: center; }
+.author-tag { color: var(--accent-color); font-weight: 600; }
+
+/* רספונסיביות */
+@media (max-width: 768px) {
+    .header-container, .home-grid, .finance-grid, .finance-summary, .footer-container { flex-direction: column; text-align: center; gap: 15px; }
+    .main-nav ul { justify-content: center; flex-wrap: wrap; }
+    .forum-row-item { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .forum-meta { text-align: right; }
+}

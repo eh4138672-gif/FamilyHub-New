@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FamilyHub - שיתופים</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/shares.css">
+</head>
+<body>
+
+    <div class="background-logo-watermark"></div>
+
+    <header class="main-header">
+        <div class="container header-container">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 100 100" width="45" height="45">
+                        <path d="M50,15 L10,50 L20,50 L20,85 L80,85 L80,50 L90,50 Z" fill="#008B95"/>
+                        <rect x="42" y="60" width="16" height="25" fill="#F45B69" rx="2"/>
+                        <circle cx="50" cy="38" r="7" fill="#F3BD7A"/>
+                    </svg>
+                </div>
+                <div class="logo-text"><h1>FamilyHub</h1></div>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="home.html">עמוד הבית</a></li>
+                    <li><a href="calendar.html">לוח שנה</a></li>
+                    <li><a href="shares.html" class="active">שיתופים</a></li>
+                    <li><a href="finance.html">ניהול כספים</a></li>
+                    <li><a href="../index.html" class="logout-link">יציאה</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <h2 class="section-title">עמוד שיתופים משפחתי</h2>
+        
+        <!-- גריד השיתופים - נרוקן אותו ב-HTML כדי שה-JS ירנדר אותו דינמית מה-Local Storage -->
+        <div class="cards-grid" id="shares-container">
+            <!-- שיתופים ייטענו כאן באופן דינמי -->
+        </div>
+
+        <button id="add-share-btn" class="btn btn-primary btn-block" style="margin-top: 20px; background-color: #F3BD7A; color: white;">➕ הוסף שיתוף חדש</button>
+    </main>
+
+    <!-- חלונית פופ-אפ (Modal) להוספת שיתוף חדש -->
+    <div id="share-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3>הוספת שיתוף משפחתי חדש</h3>
+            <form id="share-form">
+                <div class="form-group">
+                    <label for="share-title">כותרת השיתוף:</label>
+                    <input type="text" id="share-title" placeholder="לדוגמה: מתכון לחלות לשבת" required>
+                </div>
+                <div class="form-group">
+                    <label for="share-desc">תיאור השיתוף:</label>
+                    <textarea id="share-desc" rows="3" placeholder="ספר בקצרה על השיתוף..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="share-category">קטגוריה:</label>
+                    <select id="share-category">
+                        <option value="recipe">🍳 מתכון משפחתי</option>
+                        <option value="update">📢 עדכון כללי</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">שמור שיתוף</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="container footer-container"><p>© 2026 FamilyHub — כל הזכויות שמורות.</p></div>
+    </footer>
+
+    <!-- טעינת נתונים וקוד ה-JavaScript -->
+    <script src="../js/data.js"></script>
+    <script src="../js/ls.js"></script>
+    <script src="../js/shares.js"></script>
+
+</body>
+</html>

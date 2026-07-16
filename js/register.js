@@ -31,7 +31,7 @@ registerForm.onsubmit = (e) => {
         localStorage.setItem('users', JSON.stringify(usersArray));
 
         alert('ההרשמה בוצעה בהצלחה! מעביר אותך לעמוד הבית...');
-        window.location.href = '../home.html';
+        window.location.href = '../html/home.html';
     }
 };
 
